@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+
+<!-- ── Dashboard Stats ── -->
+<section class="stats-bar">
+    <div class="stat-card">
+        <span class="stat-number">{{ total }}</span>
+        <span class="stat-label">Total Students</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ top_students }}</span>
+        <span class="stat-label">A-Grade Students</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ courses | length }}</span>
+        <span class="stat-label">Courses Available</span>
+    </div>
+</section>
+
+<!-- ── Search & Filter ── -->
+<section class="toolbar">
+    <h2 class="page-title">📋 Student Records</h2>
+
+    <form method="GET" action="{{ url_for('index') }}" class="search-form">
+        <div class="form-row">
+            <input
+                type="text"
+                name="search"
+                placeholder="🔍 Search by name or email…"
+                value="{{ search }}"
+                class="search-input"
+            />
+            <select name="course" class="filter-select">
+                <option value="">All Courses</option>
+                {% for c in courses %}
+                <option value="{{ c }}" {% if filter_course == c %}selected{% endif %}>
+                    {{ c }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Reset</a>
+        </div>
+    </form>
+</section>
+
+<!-- ── Student Table ── -->
+{% if students %}
+<section class="table-wrapper">
+    <table class="student-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Grade</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr class="table-row">
+                <td class="td-id">{{ loop.index }}</td>
+                <td class="td-name">
+                    <span class="avatar">{{ student['name'][0] }}</span>
+                    {{ student['name'] }}
+                </td>
+                <td class="td-email">{{ student['email'] }}</td>
+                <td class="td-center">{{ student['age'] }}</td>
+                <td>
+                    <span class="badge badge-course">{{ student['course'] }}</span>
+                </td>
+                <td class="td-center">
+                    <span class="badge
+                        {% if student['grade'].startswith('A') %}badge-a
+                        {% elif student['grade'].startswith('B') %}badge-b
+                        {% else %}badge-c{% endif %}">
+                        {{ student['grade'] }}
+                    </span>
+                </td>
+                <td class="td-actions">
+                    <!-- View -->
+                    <a href="{{ url_for('view', student_id=student['id']) }}"
+                       class="btn btn-sm btn-view" title="View">👁 View</a>
+
+                    <!-- Edit -->
+                    <a href="{{ url_for('edit', student_id=student['id']) }}"
+                       class="btn btn-sm btn-edit" title="Edit">✏️ Edit</a>
+
+                    <!-- Delete (POST form, no JS) -->
+                    <form method="POST"
+                          action="{{ url_for('delete', student_id=student['id']) }}"
+                          class="inline-form">
+                        <button type="submit" class="btn btn-sm btn-delete"
+                                title="Delete">🗑 Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <h3>No students found</h3>
+    <p>Try adjusting your search or <a href="{{ url_for('add') }}">add a new student</a>.</p>
+</div>
+{% endif %}
+
+{% endblock %}

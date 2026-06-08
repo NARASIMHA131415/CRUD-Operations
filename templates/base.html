@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}Student Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="navbar">
+    <div class="nav-brand">
+        <span class="nav-icon">🎓</span>
+        <span class="nav-title">CRUD OPERATIONS</span>
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="{{ url_for('index') }}"
+               class="{% if request.endpoint == 'index' %}active{% endif %}">
+               📋 All Students
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('add') }}"
+               class="{% if request.endpoint == 'add' %}active{% endif %}">
+               ➕ Add Student
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ── Flash / URL message banner ── -->
+{% set msg = request.args.get('msg') %}
+{% if msg %}
+<div class="alert
+    {% if msg == 'added'   %}alert-success{% endif %}
+    {% if msg == 'updated' %}alert-info{% endif %}
+    {% if msg == 'deleted' %}alert-warning{% endif %}">
+    {% if msg == 'added'   %}✅ Student added successfully!{% endif %}
+    {% if msg == 'updated' %}✏️  Student updated successfully!{% endif %}
+    {% if msg == 'deleted' %}🗑️  Student deleted successfully!{% endif %}
+</div>
+{% endif %}
+
+<!-- ── Page content ── -->
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+    <p>🎓 Student CRUD Manager &copy; 2024 — Built with Python + Flask</p>
+</footer>
+
+</body>
+</html>

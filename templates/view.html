@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}View Student{% endblock %}
+
+{% block content %}
+<div class="form-container view-container">
+
+    <div class="form-header">
+        <h2>👁 Student Profile</h2>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-avatar">{{ student['name'][0] }}</div>
+        <h2 class="profile-name">{{ student['name'] }}</h2>
+        <p class="profile-email">{{ student['email'] }}</p>
+
+        <div class="profile-grid">
+            <div class="profile-item">
+                <span class="profile-label">🎂 Age</span>
+                <span class="profile-value">{{ student['age'] }} years</span>
+            </div>
+            <div class="profile-item">
+                <span class="profile-label">📚 Course</span>
+                <span class="profile-value">{{ student['course'] }}</span>
+            </div>
+            <div class="profile-item">
+                <span class="profile-label">🏅 Grade</span>
+                <span class="profile-value badge
+                    {% if student['grade'].startswith('A') %}badge-a
+                    {% elif student['grade'].startswith('B') %}badge-b
+                    {% else %}badge-c{% endif %}">
+                    {{ student['grade'] }}
+                </span>
+            </div>
+            <div class="profile-item">
+                <span class="profile-label">🆔 Student ID</span>
+                <span class="profile-value">#{{ student['id'] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions" style="margin-top:2rem">
+        <a href="{{ url_for('edit', student_id=student['id']) }}"
+           class="btn btn-primary btn-lg">✏️ Edit</a>
+        <a href="{{ url_for('index') }}"
+           class="btn btn-secondary btn-lg">← Back to List</a>
+    </div>
+
+</div>
+{% endblock %}
